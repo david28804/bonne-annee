@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bonne année mon amour</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%9D%A4%EF%B8%8F%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Gruppo&family=Lora:wght@400;500&display=swap">
 <style>
 :root{color-scheme:dark;--night:#080d26;--blue:#17225a;--red:#b3122e;--deep:#8c0c22;--gold:#f3cf82;--paper:#fffaf3;--ink:#1d2140}
 *{box-sizing:border-box;min-width:0}
@@ -21,8 +21,9 @@ main{position:relative;min-height:100%;display:grid;place-items:center;padding:2
 #cover{position:absolute;inset:0;border-radius:10px;overflow:hidden;background:var(--blue);transform-origin:left;transition:transform 1s ease-in;backface-visibility:hidden}
 #cover svg{display:block;width:100%;height:100%}
 .open #cover{transform:rotateY(-105deg)}
+#second{transform-origin:150px 222px;transition:transform .2s ease-out}
 #hour,#minute{transform-origin:150px 222px;transition:transform .5s cubic-bezier(.3,1.6,.6,1)}
-#beat{transform-origin:150px 160px}
+#beat{transform-origin:150px 222px}
 .count #beat{animation:beat 1s ease-in-out infinite}
 @keyframes beat{0%,60%,100%{transform:scale(1)}25%{transform:scale(1.35)}}
 #num,#year{transform-box:fill-box;transform-origin:center}
@@ -46,19 +47,28 @@ h1{margin:0 0 22px;font:400 clamp(38px,10vw,52px)/1.1 "Great Vibes",cursive;colo
 <button id="card" aria-label="Bonne année 2027 Mi Estrella. Clique ici mon cœur"><span id="cover">
 <svg viewBox="0 0 300 420" aria-hidden="true">
 <rect x="12" y="12" width="276" height="396" rx="6" fill="none" stroke="#f3cf82" stroke-width="1.5"/>
-<g fill="none" stroke-width="20" stroke-dasharray=".7 3.3">
-<circle cx="52" cy="165" r="18" pathLength="48" stroke="#f3cf82"/>
-<circle cx="250" cy="158" r="16" pathLength="48" stroke="#ff8fa3"/>
-<circle cx="48" cy="308" r="18" pathLength="48" stroke="#ff8fa3"/>
-<circle cx="252" cy="305" r="18" pathLength="48" stroke="#f3cf82"/>
-</g>
+<path d="M60.0 165.7L78.8 168.7L79.0 166.0ZM58.6 169.6L73.3 181.6L74.9 179.3ZM55.4 172.3L62.1 190.1L64.7 188.9ZM51.3 173.0L48.3 191.8L51.0 192.0ZM47.4 171.6L35.4 186.3L37.7 187.9ZM44.7 168.4L26.9 175.1L28.1 177.7ZM44.0 164.3L25.2 161.3L25.0 164.0ZM45.4 160.4L30.7 148.4L29.1 150.7ZM48.6 157.7L41.9 139.9L39.3 141.1ZM52.7 157.0L55.7 138.2L53.0 138.0ZM56.6 158.4L68.6 143.7L66.3 142.1ZM59.3 161.6L77.1 154.9L75.9 152.3Z" fill="#f3cf82"/>
+<path d="M258.0 158.7L276.8 161.7L277.0 159.0ZM256.6 162.6L271.3 174.6L272.9 172.3ZM253.4 165.3L260.1 183.1L262.7 181.9ZM249.3 166.0L246.3 184.8L249.0 185.0ZM245.4 164.6L233.4 179.3L235.7 180.9ZM242.7 161.4L224.9 168.1L226.1 170.7ZM242.0 157.3L223.2 154.3L223.0 157.0ZM243.4 153.4L228.7 141.4L227.1 143.7ZM246.6 150.7L239.9 132.9L237.3 134.1ZM250.7 150.0L253.7 131.2L251.0 131.0ZM254.6 151.4L266.6 136.7L264.3 135.1ZM257.3 154.6L275.1 147.9L273.9 145.3Z" fill="#ff8fa3"/>
+<path d="M56.0 308.7L74.8 311.7L75.0 309.0ZM54.6 312.6L69.3 324.6L70.9 322.3ZM51.4 315.3L58.1 333.1L60.7 331.9ZM47.3 316.0L44.3 334.8L47.0 335.0ZM43.4 314.6L31.4 329.3L33.7 330.9ZM40.7 311.4L22.9 318.1L24.1 320.7ZM40.0 307.3L21.2 304.3L21.0 307.0ZM41.4 303.4L26.7 291.4L25.1 293.7ZM44.6 300.7L37.9 282.9L35.3 284.1ZM48.7 300.0L51.7 281.2L49.0 281.0ZM52.6 301.4L64.6 286.7L62.3 285.1ZM55.3 304.6L73.1 297.9L71.9 295.3Z" fill="#ff8fa3"/>
+<path d="M260.0 305.7L278.8 308.7L279.0 306.0ZM258.6 309.6L273.3 321.6L274.9 319.3ZM255.4 312.3L262.1 330.1L264.7 328.9ZM251.3 313.0L248.3 331.8L251.0 332.0ZM247.4 311.6L235.4 326.3L237.7 327.9ZM244.7 308.4L226.9 315.1L228.1 317.7ZM244.0 304.3L225.2 301.3L225.0 304.0ZM245.4 300.4L230.7 288.4L229.1 290.7ZM248.6 297.7L241.9 279.9L239.3 281.1ZM252.7 297.0L255.7 278.2L253.0 278.0ZM256.6 298.4L268.6 283.7L266.3 282.1ZM259.3 301.6L277.1 294.9L275.9 292.3Z" fill="#f3cf82"/>
 <g text-anchor="middle" font-family="Great Vibes,cursive" fill="#fff6e6"><text x="150" y="68" font-size="42">Bonne année <tspan font-size="24">❤️</tspan></text><text x="150" y="114" font-size="38">Mi Estrella <tspan font-size="22">✨</tspan></text></g>
-<circle cx="150" cy="222" r="74" fill="#fff6e6" stroke="#f3cf82" stroke-width="6"/>
-<circle cx="150" cy="222" r="62" fill="none" stroke="#17225a" stroke-width="7" pathLength="120" stroke-dasharray="1 9" stroke-dashoffset=".5"/>
-<g stroke="#17225a" stroke-linecap="round"><path id="hour" d="M150 222V188" stroke-width="6"/><path id="minute" d="M150 222V178" stroke-width="3"/></g>
-<circle cx="150" cy="222" r="6" fill="#b3122e"/>
-<path id="beat" d="M150 177C128 161 132 143 142 144C147 144 150 150 150 152C150 150 153 144 158 144C168 143 172 161 150 177Z" fill="#b3122e"/>
-<text id="num" x="150" y="272" text-anchor="middle" font-family="Lora,Georgia,serif" font-size="40" font-weight="500" fill="#b3122e"></text>
+<defs>
+<linearGradient id="wood"><stop stop-color="#dcbd94"/><stop offset=".28" stop-color="#e6cba6"/><stop offset=".3" stop-color="#d6b58a"/><stop offset=".55" stop-color="#e2c59e"/><stop offset=".57" stop-color="#d9b98f"/><stop offset=".8" stop-color="#e8cfac"/><stop offset="1" stop-color="#d8b88e"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6dfba"/><stop offset=".5" stop-color="#e3bd87"/><stop offset="1" stop-color="#c4955a"/></linearGradient>
+<radialGradient id="shade"><stop offset=".86" stop-color="#5a3510" stop-opacity="0"/><stop offset="1" stop-color="#5a3510" stop-opacity=".4"/></radialGradient>
+<clipPath id="round"><circle cx="150" cy="222" r="73"/></clipPath>
+</defs>
+<circle cx="150" cy="222" r="73" fill="url(#wood)"/>
+<g clip-path="url(#round)" fill="none" stroke="#9a6b3a"><path d="M79.2 148q-1.7 25 -1.1 50t0.5 50t-1.4 50M83.8 148q-0.6 25 -0.4 50t-1.4 50t0.0 50M85.7 148q-0.3 25 -0.2 50t-1.4 50t-1.3 50M91.0 148q1.6 25 1.0 50t-1.2 50t-0.9 50M95.5 148q2.1 25 1.4 50t0.2 50t-0.3 50M100.6 148q-2.2 25 -1.5 50t1.1 50t-0.7 50M101.3 148q-1.8 25 -1.2 50t-0.6 50t1.0 50M105.2 148q0.4 25 0.3 50t0.4 50t-0.4 50M110.4 148q-2.1 25 -1.4 50t-1.4 50t-0.9 50M114.7 148q-0.3 25 -0.2 50t-0.6 50t0.3 50M117.6 148q-1.0 25 -0.6 50t0.9 50t0.6 50M120.6 148q0.4 25 0.2 50t0.1 50t1.2 50M126.2 148q-1.0 25 -0.7 50t1.5 50t-1.2 50M128.8 148q1.2 25 0.8 50t-1.1 50t-0.0 50M131.2 148q0.8 25 0.5 50t0.8 50t0.2 50M138.2 148q-0.9 25 -0.6 50t0.6 50t0.3 50M140.8 148q-0.2 25 -0.1 50t1.1 50t1.4 50M144.2 148q0.8 25 0.5 50t-1.4 50t0.6 50M148.7 148q2.4 25 1.6 50t1.0 50t-0.7 50M151.5 148q0.8 25 0.5 50t-1.5 50t-0.1 50M154.4 148q-1.8 25 -1.2 50t-1.4 50t0.9 50M158.1 148q-1.2 25 -0.8 50t-0.3 50t1.2 50M161.7 148q-0.2 25 -0.2 50t0.2 50t1.2 50M168.3 148q1.7 25 1.2 50t-0.7 50t-0.3 50M170.3 148q1.8 25 1.2 50t1.5 50t-1.1 50M173.4 148q-1.3 25 -0.9 50t-0.9 50t-0.0 50M178.8 148q-1.1 25 -0.8 50t-1.6 50t-0.3 50M181.7 148q0.3 25 0.2 50t1.4 50t0.6 50M186.1 148q0.6 25 0.4 50t0.6 50t-1.4 50M191.3 148q1.3 25 0.9 50t1.2 50t1.0 50M193.2 148q-0.5 25 -0.3 50t-1.3 50t0.4 50M195.7 148q-2.1 25 -1.4 50t-0.9 50t-1.1 50M200.6 148q-2.1 25 -1.4 50t-1.6 50t-1.1 50M203.4 148q-0.7 25 -0.4 50t-1.5 50t1.2 50M209.2 148q-1.7 25 -1.1 50t-0.8 50t-0.5 50M212.0 148q-1.8 25 -1.2 50t1.1 50t1.6 50M216.2 148q-0.1 25 -0.1 50t-1.3 50t-1.3 50M219.5 148q-1.1 25 -0.8 50t1.1 50t-1.1 50" stroke-width=".5" opacity=".38"/><path d="M78.3 148q2.2 25 1.4 50t0.1 50t-1.1 50M95.1 148q-2.3 25 -1.5 50t0.1 50t1.5 50M109.7 148q0.9 25 0.6 50t-0.8 50t-0.4 50M113.1 148q1.3 25 0.9 50t0.1 50t0.9 50M126.0 148q-1.3 25 -0.9 50t1.0 50t1.6 50M142.8 148q1.5 25 1.0 50t1.0 50t0.8 50M147.0 148q0.1 25 0.1 50t-0.5 50t-1.5 50M155.8 148q-1.1 25 -0.7 50t-0.8 50t0.6 50M177.2 148q-0.3 25 -0.2 50t1.4 50t1.6 50M188.3 148q-0.6 25 -0.4 50t-0.9 50t-0.9 50M190.9 148q-1.4 25 -0.9 50t0.4 50t1.3 50M209.2 148q-0.1 25 -0.1 50t0.5 50t1.0 50M211.9 148q0.8 25 0.5 50t1.3 50t0.9 50" stroke-width="1.3" opacity=".16"/></g>
+<circle cx="150" cy="222" r="73" fill="url(#shade)"/>
+<circle cx="150" cy="222" r="74.500" fill="none" stroke="url(#rim)" stroke-width="4"/>
+<g text-anchor="middle" font-family="Gruppo,Lora,sans-serif" font-size="22" fill="#21130f" stroke="#21130f" stroke-width=".7"><text x="150.0" y="173.2">12</text><text x="178.0" y="180.7">1</text><text x="198.5" y="201.2">2</text><text x="206.0" y="229.2">3</text><text x="198.5" y="257.2">4</text><text x="178.0" y="277.7">5</text><text x="150.0" y="285.2">6</text><text x="122.0" y="277.7">7</text><text x="101.5" y="257.2">8</text><text x="94.0" y="229.2">9</text><text x="101.5" y="201.2">10</text><text x="122.0" y="180.7">11</text></g>
+<g transform="translate(0 -28)"><path id="beat" d="M150 231.500C137 222 139 212.500 145 213C148 213 150 216.500 150 217.500C150 216.500 152 213 155 213C161 212.500 163 222 150 231.500Z" fill="#c8102e"/></g>
+<path id="hour" d="M149 181H151L153.200 236H146.800Z" fill="#21130f"/>
+<path id="minute" d="M149.200 167H150.800L152.800 236H147.200Z" fill="#21130f"/>
+<path id="second" d="M150 245V176" stroke="#21130f" stroke-width=".9"/>
+<circle cx="150" cy="222" r="2" fill="#4a332a"/>
+<text id="num" x="150" y="262" text-anchor="middle" font-family="Lora,Georgia,serif" font-size="36" font-weight="500" fill="#b3122e"></text>
 <text id="year" x="150" y="342" text-anchor="middle" font-family="Lora,Georgia,serif" font-size="34" font-weight="500" letter-spacing="6" fill="#f3cf82">2026</text>
 <rect x="42" y="359" width="216" height="36" rx="18" fill="#b3122e"/><text x="150" y="383" text-anchor="middle" font-family="Lora,Georgia,serif" font-size="16.5" font-weight="500" fill="#fff" id="hint">Clique ici mon cœur ❤️</text>
 </svg></span></button>
@@ -108,15 +118,26 @@ const hint=$('hint').textContent;
 let busy=false;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const pop=(el,text)=>{el.textContent=text;el.classList.remove('pop');el.getBoundingClientRect();el.classList.add('pop')};
-const hands=left=>{$('minute').style.transform=`rotate(${-6*left}deg)`;$('hour').style.transform=`rotate(${-.5*left}deg)`};
-const reset=()=>{hands(4);$('year').classList.remove('pop');$('year').textContent='2026';$('num').textContent='';$('hint').textContent=hint};
-reset();
+const turn=(id,deg)=>{$(id).style.transform=`rotate(${deg}deg)`};
+// Angles comptés depuis le début du jour d'ouverture : ils ne reviennent jamais en arrière à minuit.
+const day=new Date().setHours(0,0,0,0);
+const angles=()=>{const s=Math.floor((Date.now()-day)/1000);return{hour:s/120,minute:s/10,second:s*6}};
+const tick=()=>{
+  if(busy)return;
+  const now=new Date(),a=angles();
+  for(const id in a)turn(id,a[id]);
+  $('year').textContent=Math.min(now.getFullYear(),2027);
+};
+const reset=()=>{$('year').classList.remove('pop');$('num').textContent='';$('hint').textContent=hint;tick()};
+reset();setInterval(tick,200);
 $('card').addEventListener('click',async()=>{
   if(busy)return;busy=true;
   if(!calm){
+    const a=angles(),midnight={};for(const id in a)midnight[id]=Math.ceil(a[id]/360)*360;
+    const left=n=>{turn('hour',midnight.hour-n/120);turn('minute',midnight.minute-n/10);turn('second',midnight.second-n*6)};
     scene.classList.add('count');$('hint').textContent='Prête, mon amour ? ❤️';
-    for(let n=3;n>0;n--){hands(n);pop($('num'),n);await wait(1000)}
-    hands(0);$('num').textContent='';pop($('year'),'2027');$('hint').textContent='Bonne année ! 🎆';
+    for(let n=3;n>0;n--){left(n);pop($('num'),n);await wait(1000)}
+    left(0);$('num').textContent='';pop($('year'),'2027');$('hint').textContent='Bonne année ! 🎆';
     scene.classList.remove('count');sky.style.zIndex=1;
     for(const x of [.15,.5,.85])burst(innerWidth*x,innerHeight*.2);
     await wait(600);
