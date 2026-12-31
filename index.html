@@ -131,6 +131,7 @@ h1{margin:0 0 22px;font:400 clamp(38px,10vw,52px)/1.1 "Great Vibes",cursive;colo
 <div id="screen" class="glass">
 <video id="video" src="video/nous-deux.mp4" poster="video/couverture.jpg" preload="metadata" muted loop playsinline></video>
 <audio id="song" src="video/chanson.m4a" preload="metadata"></audio>
+<audio id="voice" src="video/voix.m4a" preload="auto"></audio>
 <button id="play" hidden aria-label="Lire notre vidéo en musique"><span><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M10 5L29 17L10 29Z" fill="#fff"/></svg></span></button>
 <button id="gift"><i class="l"></i><i class="r"></i>
 <svg viewBox="0 0 210 156" aria-hidden="true"><defs><linearGradient id="silk" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0c4"/><stop offset=".45" stop-color="#e2b45c"/><stop offset="1" stop-color="#a87429"/></linearGradient></defs>
@@ -187,13 +188,17 @@ const tick=()=>{
 };
 const reset=()=>{$('year').classList.remove('pop');$('num').textContent='';$('hint').textContent=hint;tick()};
 reset();setInterval(tick,200);
+// « Bonne année, ma belle » : le fichier commence par 3 s de silence, le temps du décompte. Il part dès le toucher, sinon les téléphones bloquent le son.
+const voice=$('voice'),say=from=>{voice.currentTime=from;voice.play().catch(()=>{})};
 $('card').addEventListener('click',async()=>{
   if(busy)return;busy=true;
+  say(calm?3:0);
   if(!calm){
     const a=angles(),midnight={};for(const id in a)midnight[id]=Math.ceil(a[id]/360)*360;
     const left=n=>{turn('hour',midnight.hour-n/120);turn('minute',midnight.minute-n/10);turn('second',midnight.second-n*6)};
     scene.classList.add('count');$('hint').textContent='Prête, mon amour ? ❤️';
     for(let n=3;n>0;n--){left(n);pop($('num'),n);await wait(1000)}
+    if(!voice.paused&&Math.abs(voice.currentTime-3)>.25)voice.currentTime=3;
     left(0);$('num').textContent='';pop($('year'),'2027');$('hint').textContent='Bonne année ! 🎆';
     scene.classList.remove('count');sky.style.zIndex=1;
     for(const x of [.15,.5,.85])burst(innerWidth*x,innerHeight*.2);
